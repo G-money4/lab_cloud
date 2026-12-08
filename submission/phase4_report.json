@@ -1,0 +1,27 @@
+{
+  "phase": "4",
+  "chat_url": "https://chat-2kxgdu7kvq-uc.a.run.app",
+  "ui_url": "https://storage.googleapis.com/projet-clouds-eurecom-eurecomgpt/index.html",
+  "before": {
+    "session_id": "grade-6ab8f2",
+    "chat_replies": 3,
+    "instance": "819210cf",
+    "store": "memory",
+    "history_status": 200,
+    "message_count": 6
+  },
+  "sample": {
+    "question": "love and death",
+    "reply": " a I will tale as he be-metter.\n\nMENENIUS:\nI was them fame all she we struch you",
+    "retrieved": [
+      45,
+      26,
+      33
+    ]
+  },
+  "after": {
+    "instance": "2d03f7b3",
+    "history_status": 404,
+    "message_count": 0
+  }
+}
