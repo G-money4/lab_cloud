@@ -50,20 +50,28 @@ def partition(word: str, num_reducers: int) -> int:
 # --------------------------------------------------------------------------- #
 def map_wc(text: str) -> list[tuple[str, int]]:
     """MAP: emit a ``(word, 1)`` pair for every token in one document."""
-    # TODO: return a (word, 1) pair for each token in `text` (use tokenize()).
-    raise NotImplementedError("Phase 3: implement map_wc()")
-
+    tokenized_text=tokenize(text)
+    map=[]
+    for token in tokenized_text:
+        map.append((token,1))
+    return map
 
 def shuffle(pairs: list[tuple[str, int]]) -> dict[str, list[int]]:
     """SHUFFLE: group the mapped pairs by key → ``{word: [1, 1, ...]}``."""
-    # TODO: build a dict mapping each word to the list of its emitted values.
-    raise NotImplementedError("Phase 3: implement shuffle()")
+    map={}
+    for tuple in pairs:
+        if tuple[0] not in map:
+            map[tuple[0]]=[1]
+        else:
+            map[tuple[0]].append(1)
+    return map
 
 
 def reduce_wc(grouped: dict[str, list[int]]) -> dict[str, int]:
     """REDUCE: sum each key's values → ``{word: count}``."""
-    # TODO: return {word: sum(values)} for each key in `grouped`.
-    raise NotImplementedError("Phase 3: implement reduce_wc()")
+    for key in grouped.keys():
+        grouped[key]=sum(grouped[key])
+    return grouped
 
 
 # --------------------------------------------------------------------------- #
